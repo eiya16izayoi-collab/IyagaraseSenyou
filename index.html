@@ -1,0 +1,45 @@
+<style>
+  body {
+    background-color: #111; /* 漆黒の背景で虹を際立たせる */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* はみ出し防止 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  }
+
+  .shining-text {
+    font-size: clamp(2rem, 8vw, 5rem); /* 画面サイズに合わせて文字サイズを調整 */
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0.05em;
+
+    /* 虹色のグラデーション */
+    background: linear-gradient(
+      to right,
+      #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff, #ff0000
+    );
+    background-size: 200% auto;
+    
+    /* 文字で切り抜き */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* アニメーション：3秒で1周、無限に繰り返す */
+    animation: shine 3s linear infinite;
+    
+    /* 軽い影をつけて視認性をアップ */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+  }
+
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+</style>
+
+<h1 class="shining-text">勉強してるに決まってるんだよなぁ…</h1>
