@@ -1,45 +1,117 @@
 <style>
-  body {
-    background-color: #111; /* 漆黒の背景で虹を際立たせる */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+  body, html {
     margin: 0;
-    overflow: hidden; /* はみ出し防止 */
-    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  }
+
+  /* 共通のレイアウト */
+  .screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.1s; /* 切り替えの速さ */
+  }
+
+  /* --- 表の画面（通常時） --- */
+  #normal-screen {
+    background-color: #111;
+    z-index: 1;
+    opacity: 1;
+  }
+
+  /* --- 裏の画面（スペースキー押下時） --- */
+  #troll-screen {
+    background: repeating-linear-gradient(
+      45deg,
+      #ffffff,
+      #ffffff 40px,
+      #007bff 40px,
+      #007bff 80px
+    );
+    animation: moveBg 5s linear infinite;
+    z-index: 2;
+    opacity: 0; /* 通常は隠しておく */
+  }
+
+  @keyframes moveBg {
+    from { background-position: 0 0; }
+    to { background-position: 113px 0; }
+  }
+
+  /* メッセージの装飾 */
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 8px solid #0056b3;
   }
 
   .shining-text {
-    font-size: clamp(2rem, 8vw, 5rem); /* 画面サイズに合わせて文字サイズを調整 */
+    font-size: clamp(1.5rem, 5vw, 3rem);
     font-weight: 900;
-    text-align: center;
-    letter-spacing: 0.05em;
-
-    /* 虹色のグラデーション */
-    background: linear-gradient(
-      to right,
-      #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff, #ff0000
-    );
+    background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff, #ff0000);
     background-size: 200% auto;
-    
-    /* 文字で切り抜き */
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-
-    /* アニメーション：3秒で1周、無限に繰り返す */
-    animation: shine 3s linear infinite;
-    
-    /* 軽い影をつけて視認性をアップ */
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+    animation: shine 2s linear infinite;
+    margin: 0;
   }
 
   @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
+    to { background-position: 200% center; }
+  }
+
+  /* スペースキーが押された時の状態 */
+  body.is-pressed #troll-screen {
+    opacity: 1;
   }
 </style>
 
-<h1 class="shining-text">勉強してるに決まってるんだよなぁ…</h1>
+<body id="main">
+  <div id="normal-screen" class="screen">
+    <h1 class="shining-text" style="filter: drop-shadow(0 0 10px white);">
+      真面目に勉強中...
+    </h1>
+  </div>
+
+  <div id="troll-screen" class="screen">
+    <div class="card">
+      <h1 class="shining-text">
+        勉強してるに決まってるんだよなぁ…<br>
+        わざわざ来て残念だったねぇ…<br>
+        ごめんねぇ…
+      </h1>
+    </div>
+  </div>
+
+  <script>
+    const body = document.getElementById('main');
+
+    // キーを押した時
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault(); // スクロール防止
+        body.classList.add('is-pressed');
+      }
+    });
+
+    // キーを離した時
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        body.classList.remove('is-pressed');
+      }
+    });
+  </script>
+</body>
